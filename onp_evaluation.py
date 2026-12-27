@@ -149,7 +149,7 @@ def delta_text(value: float, reference: float, label: str) -> tuple[str, str]:
 def guarantee_phrase(regel: str, g: float) -> str:
     if regel == "Harmonic":
         return f"Die Garantie (asymptotisch, für 6 Klassen aus einer eigenen Herleitung) ist {g:.2f}."
-    return f"Die Garantie (asymptotisch) ist {g:g}."
+    return f"Die Garantie ist {g:g}, bei jeder Länge der Folge."
 
 
 def verdict_kern(a: Analysis) -> tuple[str, str]:

@@ -2,6 +2,8 @@
 
 Feste Seeds und Längen wie in den Presets und Experimenten der App; Rundung wie in der README (drei Nachkommastellen)."""
 
+import math
+import numpy as np
 import pytest
 
 import onp_algorithm as A
@@ -140,3 +142,30 @@ def test_harmonic_guarantee_table_and_limit():
 def test_three_phase_with_200_pieces_per_group_is_not_exactly_five_thirds():
     a = ev.analyse(ev.Settings("First Fit", "Dreiphasenfolge (Gegner)", "wie erzeugt", 600, 7))
     assert (a.bins["First Fit"], a.ref) == (333, 200) and a.ratios["First Fit"] == pytest.approx(1.665)
+
+
+# --- Mischungen mit anderen Seeds, Garantien bei endlicher Länge ------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("group,first_fit,next_fit", [(600, (1.007, 1.052), (1.25, 1.283)), (60, (1.017, 1.133), None)])
+def test_readme_forty_other_shuffles_are_seeds_1_to_41_without_7(group, first_fit, next_fit):
+    rows = [ev.order_rows(group, seed=s)[1] for s in range(1, 42) if s != C.DEFAULT_SEED]
+    assert C.DEFAULT_SEED == 7 and len(rows) == 40
+    ff = [r["First Fit"] for r in rows]
+    assert (round(min(ff), 3), round(max(ff), 3)) == first_fit
+    if next_fit:
+        nf = [r["Next Fit"] for r in rows]
+        assert (round(min(nf), 3), round(max(nf), 3)) == next_fit
+        assert all(r["Harmonic"] == pytest.approx(5 / 3) for r in rows)
+
+
+def test_harmonic_can_exceed_its_asymptotic_guarantee_on_a_short_sequence():
+    items = [3600, 2400, 1800, 1320, 1080, 600]                        # je ein Stück aus den sechs Klassen (C = 6000)
+    assert C.CAPACITY == 6000 and A.bins_used(A.ffd(items)) == 2 and A.bins_used(A.harmonic(items)) == 6
+
+
+def test_next_fit_stays_below_twice_the_lower_bound_minus_one():
+    rng = np.random.default_rng(5)
+    for _ in range(300):
+        items = [int(x) for x in rng.integers(1, C.CAPACITY + 1, size=int(rng.integers(1, 30)))]
+        assert A.bins_used(A.next_fit(items)) <= 2 * math.ceil(sum(items) / C.CAPACITY) - 1

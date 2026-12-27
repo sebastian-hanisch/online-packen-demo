@@ -222,7 +222,7 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
         f"""
 **Annahmen.** Behälter fassen {C.CAPACITY} Einheiten, Stückgrößen sind ganze Zahlen von 1 bis {C.CAPACITY}. Die Referenz ist bei den Gegnerfolgen das von Hand bekannte Optimum, sonst First Fit Decreasing (offline); FFD ist eine **Obergrenze** des Optimums, nicht das Optimum selbst. Die Quotienten zu FFD sind deshalb untere Schranken der wahren Quotienten, sofern FFD nicht optimal ist.
 
-**Grenzen.** Die Demo ist nur an erfundenen Folgen geprüft. Die Garantien sind **asymptotisch** (ohne additive Konstante); bei wenigen Stücken können Quotienten abweichen. Die Garantie von Harmonic mit {C.HARMONIC_M} Klassen ist eine eigene Herleitung über eine Gewichtsfunktion; ihr Grenzwert für viele Klassen stimmt mit dem Literaturwert 1,69103 überein, die Quelle selbst wurde nicht eingesehen. Next Fit 2 und Best Fit 1,7 stützen sich auf Vorlesungsfolien beziehungsweise einen Eintragsvermerk. Advanced Harmonic (beste bekannte Obergrenze 1,57829) und Super Harmonic sind nicht umgesetzt.
+**Grenzen.** Die Demo ist nur an erfundenen Folgen geprüft. Die Garantien von Next Fit (höchstens 2·OPT − 1 Behälter), First Fit und Best Fit (höchstens 1,7·OPT) gelten bei jeder Länge; die von Harmonic ist **asymptotisch** (mit additiver Konstante), auf kurzen Folgen kann Harmonic darüber liegen. Die Garantie von Harmonic mit {C.HARMONIC_M} Klassen ist eine eigene Herleitung über eine Gewichtsfunktion; ihr Grenzwert für viele Klassen stimmt mit dem Literaturwert 1,69103 überein, die Quelle selbst (Lee/Lee) wurde nicht eingesehen. Advanced Harmonic (beste bekannte Obergrenze 1,57829) und Super Harmonic sind nicht umgesetzt.
 
 **Bekannte Probleme und Unsicherheiten.** Die Zahl der Stücke wird bei den Gegnerfolgen auf ein Vielfaches von 3 (Dreiphasenfolge), 2 (abwechselnd) oder 4 (von Hand) abgerundet. Bei der Dreiphasenfolge ist der Quotient 5/3 erreicht, wenn die Gruppengröße durch 6 teilbar ist; sonst liegt er knapp darunter. Bei „abwechselnd halb und winzig“ passen alle winzigen Stücke in den Platz neben den halben Stücken oder in einen weiteren Behälter (n höchstens 5000).
         """
@@ -243,7 +243,7 @@ with st.expander("📐 Mathematische Formulierung"):
 | $\mathrm{{OPT}}(\sigma)$ | kleinste mögliche Zahl der Behälter für dieselben Stücke |
 | $\lceil \sum s_i / C \rceil$ | Untergrenze: weniger Behälter gibt es nie |
 
-**Wettbewerbsverhältnis (asymptotisch).** $\limsup_{{\mathrm{{OPT}} \to \infty}} \max_\sigma A(\sigma)/\mathrm{{OPT}}(\sigma)$. Für Next Fit ist es 2, für First Fit und Best Fit 1,7; kein Online-Verfahren kommt unter 1,5 (Yao), die besten bekannten Schranken liegen bei 1,54278 (unten) und 1,57829 (oben).
+**Wettbewerbsverhältnis (asymptotisch).** $\limsup_{{\mathrm{{OPT}} \to \infty}} \max_\sigma A(\sigma)/\mathrm{{OPT}}(\sigma)$. Für Next Fit ist es 2, für First Fit und Best Fit 1,7 (diese drei Faktoren gelten auch bei endlicher Länge); kein deterministisches Online-Verfahren kommt unter 1,5 (Yao), die besten bekannten Schranken für deterministische Verfahren liegen bei 1,54278 (unten) und 1,57829 (oben).
 
 **Dreiphasenfolge.** Je $N$ Stücke der Größen 998, 2001 und 3001 (ungefähr $\tfrac16$, $\tfrac13$, $\tfrac12$ von $C$): ein Stück jeder Gruppe füllt einen Behälter genau, also $\mathrm{{OPT}} = N$. First Fit packt die erste Gruppe zu sechst ($N/6$ Behälter), die zweite zu zweit ($N/2$) und die dritte allein ($N$): zusammen $\tfrac53 N$.
 
@@ -251,7 +251,7 @@ with st.expander("📐 Mathematische Formulierung"):
 
 **Referenz.** First Fit Decreasing sortiert die Stücke absteigend und wendet First Fit an; sie ist offline und meist optimal oder einen Behälter darüber.
 
-**Literatur (nicht nachgebaut; Auszüge per Websuche gesehen, Volltexte nicht eingesehen).** G. Dósa, J. Sgall (2013): First Fit 1,7. C. C. Lee, D. T. Lee (1985): Harmonic, Grenzwert 1,69103. A. C. Yao (1980): untere Schranke 1,5. J. Balogh, J. Békési, G. Dósa, L. Epstein, A. Levin (2018, 2021): Obergrenze 1,57829, untere Schranke 1,54278. Hier belegt sind die Zahlen durch vollständiges Durchrechnen der Folgen.
+**Literatur (nicht nachgebaut).** Gelesen: G. Dósa, J. Sgall, First Fit (STACS 2013) und Best Fit (ICALP 2014): höchstens 1,7·OPT; J. Balogh, J. Békési, G. Dósa, L. Epstein, A. Levin (2018, 2021): Obergrenze 1,57829, untere Schranke 1,54278. Nicht eingesehen: C. C. Lee, D. T. Lee (1985): Harmonic, Grenzwert 1,69103; A. C. Yao (1980): untere Schranke 1,5. Die Zahlen auf den gezeigten Folgen folgen aus vollständigem Durchrechnen.
         """
     )
 
